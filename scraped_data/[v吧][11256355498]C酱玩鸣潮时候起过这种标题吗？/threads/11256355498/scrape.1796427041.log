@@ -1,0 +1,40 @@
+2026-12-05 07:30:41,846 - INFO - scrape_module.scrape_module.py - StepMark - < tid:11256355498 > - 开始爬取帖子
+2026-12-05 07:30:43,765 - ERROR - post_service.post_service.py - SavePost - < floor:32, pid:154214008181, pn:2 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:43,766 - ERROR - post_service.post_service.py - SavePost - < floor:33, pid:154214069181, pn:2 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:43,766 - ERROR - post_service.post_service.py - SavePost - < floor:34, pid:154214162745, pn:2 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:43,766 - ERROR - post_service.post_service.py - SavePost - < floor:35, pid:154214174240, pn:2 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:43,767 - ERROR - post_service.post_service.py - SavePost - < floor:36, pid:154214196380, pn:2 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:43,767 - ERROR - post_service.post_service.py - SavePost - < floor:37, pid:154214339019, pn:2 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:43,767 - ERROR - post_service.post_service.py - SavePost - < floor:38, pid:154214397251, pn:2 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,603 - ERROR - post_service.post_service.py - SavePost - < floor:1, pid:154212277750, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,603 - ERROR - post_service.post_service.py - SavePost - < floor:2, pid:154212292193, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,604 - ERROR - post_service.post_service.py - SavePost - < floor:3, pid:154212304614, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,604 - ERROR - post_service.post_service.py - SavePost - < floor:4, pid:154212316852, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,604 - ERROR - post_service.post_service.py - SavePost - < floor:5, pid:154212374245, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,604 - ERROR - post_service.post_service.py - SavePost - < floor:6, pid:154212447029, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,604 - ERROR - post_service.post_service.py - SavePost - < floor:7, pid:154212489791, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,660 - ERROR - post_service.post_service.py - SavePost - < floor:8, pid:154212514558, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,660 - ERROR - post_service.post_service.py - SavePost - < floor:9, pid:154212519038, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,724 - ERROR - post_service.post_service.py - SavePost - < floor:10, pid:154212568484, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,724 - ERROR - post_service.post_service.py - SavePost - < floor:11, pid:154212660484, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,724 - ERROR - post_service.post_service.py - SavePost - < floor:12, pid:154212683886, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,725 - ERROR - post_service.post_service.py - SavePost - < floor:13, pid:154212687217, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,725 - ERROR - post_service.post_service.py - SavePost - < floor:14, pid:154212701765, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,725 - ERROR - post_service.post_service.py - SavePost - < floor:15, pid:154212739245, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,725 - ERROR - post_service.post_service.py - SavePost - < floor:16, pid:154212846953, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,725 - ERROR - post_service.post_service.py - SavePost - < floor:17, pid:154212856503, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,725 - ERROR - post_service.post_service.py - SavePost - < floor:18, pid:154212927806, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,725 - ERROR - post_service.post_service.py - SavePost - < floor:19, pid:154213002966, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,725 - ERROR - post_service.post_service.py - SavePost - < floor:21, pid:154213027961, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,725 - ERROR - post_service.post_service.py - SavePost - < floor:22, pid:154213298996, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,725 - ERROR - post_service.post_service.py - SavePost - < floor:23, pid:154213354462, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,726 - ERROR - post_service.post_service.py - SavePost - < floor:24, pid:154213370828, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,726 - ERROR - post_service.post_service.py - SavePost - < floor:25, pid:154213419088, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,726 - ERROR - post_service.post_service.py - SavePost - < floor:26, pid:154213570348, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,726 - ERROR - post_service.post_service.py - SavePost - < floor:27, pid:154213629634, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,726 - ERROR - post_service.post_service.py - SavePost - < floor:28, pid:154213865717, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,726 - ERROR - post_service.post_service.py - SavePost - < floor:29, pid:154213898289, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,726 - ERROR - post_service.post_service.py - SavePost - < floor:30, pid:154213917635, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,726 - ERROR - post_service.post_service.py - SavePost - < floor:31, pid:154213976073, pn:1 > - UNIQUE constraint failed: post.id
+2026-12-05 07:30:44,726 - INFO - scrape_module.scrape_module.py - StepMark - < tid:11256355498 > - 正在集中完善用户数据
+2026-12-05 07:30:45,061 - INFO - scrape_module.scrape_module.py - StepMark - < tid:11256355498 > - 帖子爬取完成
