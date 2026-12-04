@@ -1,0 +1,5 @@
+2026-12-05 04:27:33,105 - INFO - scrape_module.scrape_module.py - StepMark - < tid:10170461259 > - 开始爬取帖子
+2026-12-05 04:27:38,965 - INFO - scrape_module.scrape_module.py - StepMark - < tid:10170461259 > - 正在集中完善用户数据
+2026-12-05 04:27:42,549 - ERROR - user_service.user_service.py - FetchUserInfo - < id:1575444269, portrait:tb.1.4569b2cb.y45ferA6p3GgcpSeYQl4qw >
+2026-12-05 04:27:49,713 - ERROR - user_service.user_service.py - FetchUserInfo - < id:6914512912, portrait:tb.1.7200648b.aGVhOxQQOI4A0HeC-XtPpQ >
+2026-12-05 04:27:50,233 - INFO - scrape_module.scrape_module.py - StepMark - < tid:10170461259 > - 帖子爬取完成
