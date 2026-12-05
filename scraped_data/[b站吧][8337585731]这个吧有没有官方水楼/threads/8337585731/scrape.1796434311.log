@@ -1,0 +1,33 @@
+2026-12-05 09:31:52,351 - INFO - scrape_module.scrape_module.py - StepMark - < tid:8337585731 > - 开始爬取帖子
+2026-12-05 09:32:04,984 - ERROR - post_service.post_service.py - FetchComments - < floor:12, ppid:147265995465, pn:3 > - 请求失败
+2026-12-05 09:33:18,141 - ERROR - post_service.post_service.py - FetchComments - < floor:16701, ppid:152355499738, pn:3 > - 请求失败
+2026-12-05 09:34:28,351 - ERROR - post_service.post_service.py - FetchComments - < floor:32650, ppid:153862910993, pn:3 > - 请求失败
+2026-12-05 09:34:29,046 - ERROR - post_service.post_service.py - FetchComments - < floor:32650, ppid:153862910993, pn:4 > - 请求失败
+2026-12-05 09:34:29,695 - ERROR - post_service.post_service.py - FetchComments - < floor:32650, ppid:153862910993, pn:5 > - 请求失败
+2026-12-05 09:34:30,404 - ERROR - post_service.post_service.py - FetchComments - < floor:32650, ppid:153862910993, pn:6 > - 请求失败
+2026-12-05 09:34:31,180 - ERROR - post_service.post_service.py - FetchComments - < floor:32650, ppid:153862910993, pn:7 > - 请求失败
+2026-12-05 09:34:31,959 - ERROR - post_service.post_service.py - FetchComments - < floor:32650, ppid:153862910993, pn:8 > - 请求失败
+2026-12-05 09:34:32,608 - ERROR - post_service.post_service.py - FetchComments - < floor:32650, ppid:153862910993, pn:9 > - 请求失败
+2026-12-05 09:34:33,279 - ERROR - post_service.post_service.py - FetchComments - < floor:32650, ppid:153862910993, pn:10 > - 请求失败
+2026-12-05 09:34:34,055 - ERROR - post_service.post_service.py - FetchComments - < floor:32650, ppid:153862910993, pn:11 > - 请求失败
+2026-12-05 09:34:34,658 - ERROR - post_service.post_service.py - FetchComments - < floor:32650, ppid:153862910993, pn:12 > - 请求失败
+2026-12-05 09:34:35,379 - ERROR - post_service.post_service.py - FetchComments - < floor:32650, ppid:153862910993, pn:13 > - 请求失败
+2026-12-05 09:34:36,154 - ERROR - post_service.post_service.py - FetchComments - < floor:32650, ppid:153862910993, pn:14 > - 请求失败
+2026-12-05 09:34:36,895 - ERROR - post_service.post_service.py - FetchComments - < floor:32650, ppid:153862910993, pn:15 > - 请求失败
+2026-12-05 09:35:10,851 - INFO - scrape_module.scrape_module.py - StepMark - < tid:8337585731 > - 正在集中完善用户数据
+2026-12-05 09:35:14,475 - ERROR - user_service.user_service.py - FetchUserInfo - < id:2466981803, portrait:tb.1.f29f83ad.s-MnSDkJwU4mWN3cYmSt1Q >
+2026-12-05 09:35:19,045 - ERROR - user_service.user_service.py - FetchUserInfo - < id:4601063648, portrait:tb.1.5b52c072.K67Fyr_JZsHnxkfpQ3iVkA >
+2026-12-05 09:35:22,317 - ERROR - user_service.user_service.py - FetchUserInfo - < id:5505027944, portrait:tb.1.5dbb91bb.2dlRDn-KJTZD-5ySEFIUfg >
+2026-12-05 09:35:22,781 - ERROR - user_service.user_service.py - FetchUserInfo - < id:5723557927, portrait:tb.1.1ea57959.3QFR8gwEf7SPETSmNRXjaQ >
+2026-12-05 09:35:24,399 - ERROR - user_service.user_service.py - FetchUserInfo - < id:6063489544, portrait:tb.1.e5640f15.W5AANcvj050g35F4E53E2g >
+2026-12-05 09:35:25,885 - ERROR - user_service.user_service.py - FetchUserInfo - < id:6379722609, portrait:tb.1.5b0f0368.jBXeVyY4zkCG8TjR_zyO5A >
+2026-12-05 09:35:26,293 - ERROR - user_service.user_service.py - FetchUserInfo - < id:6442215640, portrait:tb.1.418ad1ce.7IPAjctG9YY8YCRksuR1pQ >
+2026-12-05 09:35:26,721 - ERROR - user_service.user_service.py - FetchUserInfo - < id:6486220414, portrait:tb.1.80f2545f.-sZTEJ97LLMfreaOyp5Dog >
+2026-12-05 09:35:28,854 - ERROR - user_service.user_service.py - FetchUserInfo - < id:6673946398, portrait:tb.1.33457244.P6qW0BKhNL9xqlO8eb1G_w >
+2026-12-05 09:35:29,524 - ERROR - user_service.user_service.py - FetchUserInfo - < id:6714955545, portrait:tb.1.d550f16f.yerAiAOfInADS1s82Ud1fA >
+2026-12-05 09:35:29,558 - ERROR - user_service.user_service.py - FetchUserInfo - < id:6718980326, portrait:tb.1.6e664170.FZrF6Md9O3750BTxlKbFrA >
+2026-12-05 09:35:30,201 - ERROR - user_service.user_service.py - FetchUserInfo - < id:6806054877, portrait:tb.1.ac6aab85.XU3aF1h4iTjCOqLOJKyG1Q >
+2026-12-05 09:35:30,469 - ERROR - user_service.user_service.py - FetchUserInfo - < id:6883373995, portrait:tb.1.1e7a806a.IiXMbepBsNYZ5GL9WVk9aw >
+2026-12-05 09:35:30,739 - ERROR - user_service.user_service.py - FetchUserInfo - < id:6906129418, portrait:tb.1.b5e10b30.jRE-1BEqzZ6MArWBY0byKw >
+2026-12-05 09:35:30,814 - ERROR - user_service.user_service.py - FetchUserInfo - < id:6911844457, portrait:tb.1.3d67be89.6BTawsHD9pGqsLN1GidcRg >
+2026-12-05 09:35:32,167 - INFO - scrape_module.scrape_module.py - StepMark - < tid:8337585731 > - 帖子爬取完成
