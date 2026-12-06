@@ -67,9 +67,13 @@ async def download_file(
     """
     attempt = 0
 
+    # 必须显式设超时：aiohttp 默认单个请求可挂 5 分钟，
+    # 遇到慢图/失效头像会把整个爬取卡死（CI 里表现为任务卡住不结束）
+    timeout = aiohttp.ClientTimeout(total=60, connect=15, sock_read=30)
+
     while attempt < retries:
         try:
-            async with aiohttp.ClientSession() as session:
+            async with aiohttp.ClientSession(timeout=timeout) as session:
                 async with session.get(url) as response:
                     response.raise_for_status()  # 检查请求是否成功
 
