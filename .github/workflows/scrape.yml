@@ -1,15 +1,14 @@
 name: 贴吧爬虫
 
 # main 分支：代码 + 本工作流
-# data 分支：帖子数据
-# 触发：Actions 页面手动 Run workflow（验证通过后可放开 schedule）
+# data 分支：帖子数据（本工作流会强推单提交快照）
 on:
   workflow_dispatch:
   # schedule:
   #   - cron: "13 */6 * * *"   # 每 6 小时一轮（UTC）
 
 permissions:
-  contents: write        # 需要写权限才能把新数据提交回 data 分支
+  contents: write
 
 concurrency:
   group: tieba-scraper
@@ -31,10 +30,17 @@ jobs:
         with:
           python-version: "3.12"
 
+      # 用 checkout 拉数据分支：它会自动把 GITHUB_TOKEN 写进 _data 的 git 配置，
+      # 后面才能 push（手动 git clone 是不带凭据的）
       - name: 拉取数据分支（data）
+        uses: actions/checkout@v4
+        with:
+          ref: data
+          path: _data
+          fetch-depth: 1
+
+      - name: 配置 git 身份（数据分支）
         run: |
-          git clone --depth 1 --branch data \
-            "https://github.com/${{ github.repository }}.git" _data
           git -C _data config user.name "tieba-bot"
           git -C _data config user.email "tieba-bot@users.noreply.github.com"
 
@@ -43,7 +49,7 @@ jobs:
 
       - name: 爬取一轮并上传
         env:
-          TIEBA_DATA_ROOT: ${{ github.workspace }}/_data   # 数据写进 data 分支的克隆
+          TIEBA_DATA_ROOT: ${{ github.workspace }}/_data
         run: python tieba_auto.py
 
       - name: 结果摘要

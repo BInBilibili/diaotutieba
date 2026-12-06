@@ -1,4 +1,6 @@
-aiotieba>=4.4.9
+# 版本必须钉死：aiotieba 新版改过 UserInfo 的字段（如 is_god），
+# 云上和本地不一致会导致保存楼层失败
+aiotieba==4.6.4
 orjson>=3.10.3
 aiohttp>=3.9.5
 aiofiles>=24.1.0
