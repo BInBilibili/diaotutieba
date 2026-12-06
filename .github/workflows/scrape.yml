@@ -1,0 +1,53 @@
+name: 贴吧爬虫
+
+# main 分支：代码 + 本工作流
+# data 分支：帖子数据
+# 触发：Actions 页面手动 Run workflow（验证通过后可放开 schedule）
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "13 */6 * * *"   # 每 6 小时一轮（UTC）
+
+permissions:
+  contents: write        # 需要写权限才能把新数据提交回 data 分支
+
+concurrency:
+  group: tieba-scraper
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: 拉取代码（main 分支）
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 拉取数据分支（data）
+        run: |
+          git clone --depth 1 --branch data \
+            "https://github.com/${{ github.repository }}.git" _data
+          git -C _data config user.name "tieba-bot"
+          git -C _data config user.email "tieba-bot@users.noreply.github.com"
+
+      - name: 安装依赖
+        run: pip install -r TiebaArchiver-main/requirements.txt
+
+      - name: 爬取一轮并上传
+        env:
+          TIEBA_DATA_ROOT: ${{ github.workspace }}/_data   # 数据写进 data 分支的克隆
+        run: python tieba_auto.py
+
+      - name: 结果摘要
+        if: always()
+        run: |
+          echo "帖子目录数: $(ls _data/scraped_data 2>/dev/null | wc -l)"
+          echo "data 分支最近提交: $(git -C _data log --oneline -1 2>/dev/null)"
