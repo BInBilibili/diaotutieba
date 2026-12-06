@@ -69,7 +69,7 @@ HISTORY_WARN_MB = 2048       # .git 超过这个大小就提醒可以重置历�
 SAVE_TID_LIST = False        # 是否把每轮选中的 tid 写到 tieba_data/（纯记录，爬取不依赖）
 MAX_UPLOAD_MB = 50           # 单文件超过这个大小就不上传（GitHub 50 MB 警告、100 MB 直接拒收）
 SINGLE_COMMIT_HISTORY = True # True：data 分支永远只有 1 个提交（每次强推快照，不产生历史）
-PRUNE_KEEP_DAYS = 1          # 清理时保留最近几天的帖子（1 = 只留当天）
+PRUNE_KEEP_HOURS = 8         # 清理时保留最近几小时抓的帖子（8 小时 ≈ 每天 00:00 清空前一天的）
 
 # ============================================================
 # 导入爬虫本体
@@ -626,20 +626,22 @@ def reset_git_history(confirm=True, repo_path=None):
 # 清理旧帖子
 # ============================================================
 
-def prune_posts(keep_days=None):
+def prune_posts(keep_hours=None):
     """
-    删除超过 keep_days 天没有再被抓取的帖子目录。
+    删除超过 keep_hours 小时没有再被抓取的帖子目录。
     判定依据是 scrape_info.json 的 update_time（最近一次抓取时间），
     取不到就退回目录修改时间。
 
+    默认 8 小时：配合每天 00:00 运行，等于清空前一天抓的所有帖子。
+
     :return: (删除数, 保留数)
     """
-    if keep_days is None:
-        keep_days = PRUNE_KEEP_DAYS
+    if keep_hours is None:
+        keep_hours = PRUNE_KEEP_HOURS
     if not os.path.isdir(SCRAPED_DIR):
         return 0, 0
 
-    cutoff = time.time() - keep_days * 86400
+    cutoff = time.time() - keep_hours * 3600
     removed = kept = 0
 
     for name in os.listdir(SCRAPED_DIR):
@@ -669,11 +671,11 @@ def prune_posts(keep_days=None):
     return removed, kept
 
 
-def run_prune(keep_days=None, upload=True):
+def run_prune(keep_hours=None, upload=True):
     """清理旧帖并把结果推上去"""
-    removed, kept = prune_posts(keep_days)
-    days = PRUNE_KEEP_DAYS if keep_days is None else keep_days
-    safe_print(f"\n[清理] 保留最近 {days} 天：删除 {removed} 个，保留 {kept} 个")
+    removed, kept = prune_posts(keep_hours)
+    hours = PRUNE_KEEP_HOURS if keep_hours is None else keep_hours
+    safe_print(f"\n[清理] 保留最近 {hours} 小时：删除 {removed} 个，保留 {kept} 个")
     if upload and UPLOAD_TO_GITHUB:
         return upload_to_github([])
     return True
@@ -722,9 +724,9 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="只显示选中哪些帖子，不下载")
     parser.add_argument("--clean", action="store_true", help="清空帖子数据并推送（会删本地正本）")
     parser.add_argument("--prune", action="store_true",
-                        help=f"清理超过 {PRUNE_KEEP_DAYS} 天的帖子并推送")
-    parser.add_argument("--prune-days", type=int, default=PRUNE_KEEP_DAYS,
-                        help=f"配合 --prune，保留最近几天的帖子（默认 {PRUNE_KEEP_DAYS}）")
+                        help=f"清理超过 {PRUNE_KEEP_HOURS} 小时的帖子并推送")
+    parser.add_argument("--prune-hours", type=int, default=PRUNE_KEEP_HOURS,
+                        help=f"配合 --prune，保留最近几小时的帖子（默认 {PRUNE_KEEP_HOURS}）")
     parser.add_argument("--reset-history", action="store_true",
                         help="删除 git 历史，只保留当前数据，并强推覆盖远端")
     parser.add_argument("--no-upload", action="store_true", help="本次不上传")
@@ -732,7 +734,7 @@ def main():
     args = parser.parse_args()
 
     if args.prune:
-        ok = run_prune(keep_days=args.prune_days, upload=not args.no_upload)
+        ok = run_prune(keep_hours=args.prune_hours, upload=not args.no_upload)
         return 0 if ok else 1
 
     if args.reset_history:

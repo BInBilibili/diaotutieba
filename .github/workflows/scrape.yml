@@ -100,10 +100,10 @@ jobs:
       - name: 安装依赖
         run: pip install -r TiebaArchiver-main/requirements.txt
 
-      - name: 清理旧帖（只保留当天）
+      - name: 清理旧帖（保留最近 8 小时 ≈ 每天清空前一天的）
         env:
           TIEBA_DATA_ROOT: ${{ github.workspace }}/_data
-        run: python tieba_auto.py --prune --prune-days 1
+        run: python tieba_auto.py --prune
 
       - name: 结果摘要
         if: always()
