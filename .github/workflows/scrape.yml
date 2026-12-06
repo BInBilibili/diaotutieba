@@ -28,7 +28,7 @@ jobs:
       (github.event_name == 'workflow_dispatch' && inputs.mode == 'scrape') ||
       (github.event_name == 'schedule' && github.event.schedule == '0 0,4 * * *')
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
 
     steps:
       - name: 拉取代码（main）

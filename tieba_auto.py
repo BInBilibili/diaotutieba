@@ -56,9 +56,9 @@ os.chdir(BASE_DIR)
 #   置顶帖自动跳过，永远不占编号
 DEFAULT_COUNT = 1            # 只写吧名时的默认爬取数量
 FORUMS = [
-    ("V", 0, 5),             # 从第 0 个（最新）起，爬 5 个
-    ("搬石", 0, 5),
-    ("steam", 0, 5),
+    ("V", 0, 10),            # 从第 0 个（最新）起，爬 10 个
+    ("搬石", 0, 10),
+    ("steam", 0, 10),
 ]
 
 AVATAR_MODE = "low"          # 用户头像：none / low / high
@@ -70,6 +70,7 @@ SAVE_TID_LIST = False        # 是否把每轮选中的 tid 写到 tieba_data/�
 MAX_UPLOAD_MB = 50           # 单文件超过这个大小就不上传（GitHub 50 MB 警告、100 MB 直接拒收）
 SINGLE_COMMIT_HISTORY = True # True：data 分支永远只有 1 个提交（每次强推快照，不产生历史）
 PRUNE_KEEP_HOURS = 8         # 清理时保留最近几小时抓的帖子（8 小时 ≈ 每天 00:00 清空前一天的）
+MAX_REPLY_NUM = 1000         # 回复数超过这个值的帖子直接跳过（水楼/超长盖楼，抓不完且体积爆炸）
 
 # ============================================================
 # 导入爬虫本体
@@ -204,7 +205,13 @@ async def crawl_forum(client, forum_name, start, count, dry_run=False):
     if top_count:
         safe_print(f"已跳过 {top_count} 个置顶帖（不参与编号）")
 
-    picked = normal_threads[start:start + count]
+    # 先剔除超大帖（水楼 / 超长盖楼）：这类帖子回复上万，抓一遍要几十分钟且体积失控
+    candidates = [t for t in normal_threads if getattr(t, "reply_num", 0) <= MAX_REPLY_NUM]
+    skipped_big = len(normal_threads) - len(candidates)
+    if skipped_big:
+        safe_print(f"已跳过 {skipped_big} 个超大帖（回复 > {MAX_REPLY_NUM}）")
+
+    picked = candidates[start:start + count]
     if len(picked) < count:
         safe_print(f"提示: 该页只有 {len(normal_threads)} 个非置顶帖，实际取到 {len(picked)} 个")
 
