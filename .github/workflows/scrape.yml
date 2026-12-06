@@ -1,11 +1,19 @@
 name: 贴吧爬虫
 
-# main 分支：代码 + 本工作流
-# data 分支：帖子数据（本工作流会强推单提交快照）
+# 定时（UTC）：
+#   0 0,4 * * *  = 北京时间 08:00、12:00 → 抓取
+#   0 16 * * *   = 北京时间 00:00       → 清理旧帖（只留当天）
 on:
   workflow_dispatch:
-  # schedule:
-  #   - cron: "13 */6 * * *"   # 每 6 小时一轮（UTC）
+    inputs:
+      mode:
+        description: "scrape=抓取一轮，cleanup=清理旧帖"
+        type: choice
+        default: scrape
+        options: [scrape, cleanup]
+  schedule:
+    - cron: "0 0,4 * * *"
+    - cron: "0 16 * * *"
 
 permissions:
   contents: write
@@ -16,11 +24,14 @@ concurrency:
 
 jobs:
   scrape:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'scrape') ||
+      (github.event_name == 'schedule' && github.event.schedule == '0 0,4 * * *')
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     steps:
-      - name: 拉取代码（main 分支）
+      - name: 拉取代码（main）
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
@@ -30,16 +41,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      # 用 checkout 拉数据分支：它会自动把 GITHUB_TOKEN 写进 _data 的 git 配置，
-      # 后面才能 push（手动 git clone 是不带凭据的）
-      - name: 拉取数据分支（data）
+      - name: 拉取数据（data）
         uses: actions/checkout@v4
         with:
           ref: data
           path: _data
           fetch-depth: 1
 
-      - name: 配置 git 身份（数据分支）
+      - name: 配置 git 身份
         run: |
           git -C _data config user.name "tieba-bot"
           git -C _data config user.email "tieba-bot@users.noreply.github.com"
@@ -47,7 +56,7 @@ jobs:
       - name: 安装依赖
         run: pip install -r TiebaArchiver-main/requirements.txt
 
-      - name: 爬取一轮并上传
+      - name: 爬取一轮
         env:
           TIEBA_DATA_ROOT: ${{ github.workspace }}/_data
         run: python tieba_auto.py
@@ -56,4 +65,48 @@ jobs:
         if: always()
         run: |
           echo "帖子目录数: $(ls _data/scraped_data 2>/dev/null | wc -l)"
-          echo "data 分支最近提交: $(git -C _data log --oneline -1 2>/dev/null)"
+          echo "data 最近提交: $(git -C _data log --oneline -1 2>/dev/null)"
+
+  cleanup:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'cleanup') ||
+      (github.event_name == 'schedule' && github.event.schedule == '0 16 * * *')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: 拉取代码（main）
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 拉取数据（data）
+        uses: actions/checkout@v4
+        with:
+          ref: data
+          path: _data
+          fetch-depth: 1
+
+      - name: 配置 git 身份
+        run: |
+          git -C _data config user.name "tieba-bot"
+          git -C _data config user.email "tieba-bot@users.noreply.github.com"
+
+      - name: 安装依赖
+        run: pip install -r TiebaArchiver-main/requirements.txt
+
+      - name: 清理旧帖（只保留当天）
+        env:
+          TIEBA_DATA_ROOT: ${{ github.workspace }}/_data
+        run: python tieba_auto.py --prune --prune-days 1
+
+      - name: 结果摘要
+        if: always()
+        run: |
+          echo "剩余帖子数: $(ls _data/scraped_data 2>/dev/null | wc -l)"
+          echo "data 最近提交: $(git -C _data log --oneline -1 2>/dev/null)"

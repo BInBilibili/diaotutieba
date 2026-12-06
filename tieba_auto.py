@@ -56,9 +56,9 @@ os.chdir(BASE_DIR)
 #   置顶帖自动跳过，永远不占编号
 DEFAULT_COUNT = 1            # 只写吧名时的默认爬取数量
 FORUMS = [
-    "steam",
-    "b站",
-    "V",
+    ("V", 0, 5),             # 从第 0 个（最新）起，爬 5 个
+    ("搬石", 0, 5),
+    ("steam", 0, 5),
 ]
 
 AVATAR_MODE = "low"          # 用户头像：none / low / high
@@ -69,6 +69,7 @@ HISTORY_WARN_MB = 2048       # .git 超过这个大小就提醒可以重置历�
 SAVE_TID_LIST = False        # 是否把每轮选中的 tid 写到 tieba_data/（纯记录，爬取不依赖）
 MAX_UPLOAD_MB = 50           # 单文件超过这个大小就不上传（GitHub 50 MB 警告、100 MB 直接拒收）
 SINGLE_COMMIT_HISTORY = True # True：data 分支永远只有 1 个提交（每次强推快照，不产生历史）
+PRUNE_KEEP_DAYS = 1          # 清理时保留最近几天的帖子（1 = 只留当天）
 
 # ============================================================
 # 导入爬虫本体
@@ -375,7 +376,8 @@ def _upload_single_commit():
         return True
 
     msg = f"数据快照 {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"
-    r = run_git_command(["commit", "-q", "-m", msg], cwd=REPO_PATH)
+    # --allow-empty：数据被清空后也要能提交（存在“空快照”这种合法状态）
+    r = run_git_command(["commit", "--allow-empty", "-q", "-m", msg], cwd=REPO_PATH)
     if r is None or r.returncode != 0:
         safe_print("[上传] 提交失败")
         if r is not None and r.stderr:
@@ -621,6 +623,63 @@ def reset_git_history(confirm=True, repo_path=None):
 
 
 # ============================================================
+# 清理旧帖子
+# ============================================================
+
+def prune_posts(keep_days=None):
+    """
+    删除超过 keep_days 天没有再被抓取的帖子目录。
+    判定依据是 scrape_info.json 的 update_time（最近一次抓取时间），
+    取不到就退回目录修改时间。
+
+    :return: (删除数, 保留数)
+    """
+    if keep_days is None:
+        keep_days = PRUNE_KEEP_DAYS
+    if not os.path.isdir(SCRAPED_DIR):
+        return 0, 0
+
+    cutoff = time.time() - keep_days * 86400
+    removed = kept = 0
+
+    for name in os.listdir(SCRAPED_DIR):
+        path = os.path.join(SCRAPED_DIR, name)
+        if not os.path.isdir(path):
+            continue
+
+        ts = None
+        try:
+            with open(os.path.join(path, "scrape_info.json"), "r", encoding="utf-8") as f:
+                info = json.load(f)
+            ts = info.get("update_time") or info.get("create_time")
+        except Exception:
+            ts = None
+        if ts is None:
+            try:
+                ts = int(os.path.getmtime(path))
+            except OSError:
+                ts = 0
+
+        if ts < cutoff:
+            shutil.rmtree(path, ignore_errors=True)
+            removed += 1
+        else:
+            kept += 1
+
+    return removed, kept
+
+
+def run_prune(keep_days=None, upload=True):
+    """清理旧帖并把结果推上去"""
+    removed, kept = prune_posts(keep_days)
+    days = PRUNE_KEEP_DAYS if keep_days is None else keep_days
+    safe_print(f"\n[清理] 保留最近 {days} 天：删除 {removed} 个，保留 {kept} 个")
+    if upload and UPLOAD_TO_GITHUB:
+        return upload_to_github([])
+    return True
+
+
+# ============================================================
 # 主流程
 # ============================================================
 
@@ -662,11 +721,19 @@ def main():
                         help=f"循环间隔分钟数（默认 {RUN_INTERVAL_MINUTES}）")
     parser.add_argument("--dry-run", action="store_true", help="只显示选中哪些帖子，不下载")
     parser.add_argument("--clean", action="store_true", help="清空帖子数据并推送（会删本地正本）")
+    parser.add_argument("--prune", action="store_true",
+                        help=f"清理超过 {PRUNE_KEEP_DAYS} 天的帖子并推送")
+    parser.add_argument("--prune-days", type=int, default=PRUNE_KEEP_DAYS,
+                        help=f"配合 --prune，保留最近几天的帖子（默认 {PRUNE_KEEP_DAYS}）")
     parser.add_argument("--reset-history", action="store_true",
                         help="删除 git 历史，只保留当前数据，并强推覆盖远端")
     parser.add_argument("--no-upload", action="store_true", help="本次不上传")
     parser.add_argument("--yes", action="store_true", help="--clean / --reset-history 时跳过确认")
     args = parser.parse_args()
+
+    if args.prune:
+        ok = run_prune(keep_days=args.prune_days, upload=not args.no_upload)
+        return 0 if ok else 1
 
     if args.reset_history:
         ok = reset_git_history(confirm=not args.yes)
