@@ -1,13 +1,13 @@
-name: 贴吧爬虫
+﻿name: 璐村惂鐖櫕
 
-# 定时（UTC）：
-#   0 0,4 * * *  = 北京时间 08:00、12:00 → 抓取
-#   0 16 * * *   = 北京时间 00:00       → 清理旧帖（只留当天）
+# 瀹氭椂锛圲TC锛夛細
+#   0 0,4 * * *  = 鍖椾含鏃堕棿 08:00銆?2:00 鈫?鎶撳彇
+#   0 16 * * *   = 鍖椾含鏃堕棿 00:00       鈫?娓呯悊鏃у笘锛堝彧鐣欏綋澶╋級
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "scrape=抓取一轮，cleanup=清理旧帖"
+        description: "scrape=鎶撳彇涓€杞紝cleanup=娓呯悊鏃у笘"
         type: choice
         default: scrape
         options: [scrape, cleanup]
@@ -28,44 +28,41 @@ jobs:
       (github.event_name == 'workflow_dispatch' && inputs.mode == 'scrape') ||
       (github.event_name == 'schedule' && github.event.schedule == '0 0,4 * * *')
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
 
     steps:
-      - name: 拉取代码（main）
-        uses: actions/checkout@v4
+      - name: 鎷夊彇浠ｇ爜锛坢ain锛?        uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
-      - name: 安装 Python
+      - name: 瀹夎 Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: 拉取数据（data）
-        uses: actions/checkout@v4
+      - name: 鎷夊彇鏁版嵁锛坉ata锛?        uses: actions/checkout@v4
         with:
           ref: data
           path: _data
           fetch-depth: 1
 
-      - name: 配置 git 身份
+      - name: 閰嶇疆 git 韬唤
         run: |
           git -C _data config user.name "tieba-bot"
           git -C _data config user.email "tieba-bot@users.noreply.github.com"
 
-      - name: 安装依赖
+      - name: 瀹夎渚濊禆
         run: pip install -r TiebaArchiver-main/requirements.txt
 
-      - name: 爬取一轮
-        env:
+      - name: 鐖彇涓€杞?        env:
           TIEBA_DATA_ROOT: ${{ github.workspace }}/_data
         run: python tieba_auto.py
 
-      - name: 结果摘要
+      - name: 缁撴灉鎽樿
         if: always()
         run: |
-          echo "帖子目录数: $(ls _data/scraped_data 2>/dev/null | wc -l)"
-          echo "data 最近提交: $(git -C _data log --oneline -1 2>/dev/null)"
+          echo "甯栧瓙鐩綍鏁? $(ls _data/scraped_data 2>/dev/null | wc -l)"
+          echo "data 鏈€杩戞彁浜? $(git -C _data log --oneline -1 2>/dev/null)"
 
   cleanup:
     if: >-
@@ -75,38 +72,36 @@ jobs:
     timeout-minutes: 30
 
     steps:
-      - name: 拉取代码（main）
-        uses: actions/checkout@v4
+      - name: 鎷夊彇浠ｇ爜锛坢ain锛?        uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
-      - name: 安装 Python
+      - name: 瀹夎 Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: 拉取数据（data）
-        uses: actions/checkout@v4
+      - name: 鎷夊彇鏁版嵁锛坉ata锛?        uses: actions/checkout@v4
         with:
           ref: data
           path: _data
           fetch-depth: 1
 
-      - name: 配置 git 身份
+      - name: 閰嶇疆 git 韬唤
         run: |
           git -C _data config user.name "tieba-bot"
           git -C _data config user.email "tieba-bot@users.noreply.github.com"
 
-      - name: 安装依赖
+      - name: 瀹夎渚濊禆
         run: pip install -r TiebaArchiver-main/requirements.txt
 
-      - name: 清理旧帖（保留最近 8 小时 ≈ 每天清空前一天的）
-        env:
+      - name: 娓呯悊鏃у笘锛堜繚鐣欐渶杩?8 灏忔椂 鈮?姣忓ぉ娓呯┖鍓嶄竴澶╃殑锛?        env:
           TIEBA_DATA_ROOT: ${{ github.workspace }}/_data
         run: python tieba_auto.py --prune
 
-      - name: 结果摘要
+      - name: 缁撴灉鎽樿
         if: always()
         run: |
-          echo "剩余帖子数: $(ls _data/scraped_data 2>/dev/null | wc -l)"
-          echo "data 最近提交: $(git -C _data log --oneline -1 2>/dev/null)"
+          echo "鍓╀綑甯栧瓙鏁? $(ls _data/scraped_data 2>/dev/null | wc -l)"
+          echo "data 鏈€杩戞彁浜? $(git -C _data log --oneline -1 2>/dev/null)"
+
