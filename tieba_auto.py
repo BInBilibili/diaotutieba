@@ -68,6 +68,7 @@ REPO_BRANCH = "data"         # 数据所在分支（main 分支放代码）
 HISTORY_WARN_MB = 2048       # .git 超过这个大小就提醒可以重置历史
 SAVE_TID_LIST = False        # 是否把每轮选中的 tid 写到 tieba_data/（纯记录，爬取不依赖）
 MAX_UPLOAD_MB = 50           # 单文件超过这个大小就不上传（GitHub 50 MB 警告、100 MB 直接拒收）
+SINGLE_COMMIT_HISTORY = True # True：data 分支永远只有 1 个提交（每次强推快照，不产生历史）
 
 # ============================================================
 # 导入爬虫本体
@@ -344,6 +345,61 @@ def stage_scraped_data():
     return oversize, transient
 
 
+def _upload_single_commit():
+    """
+    单提交模式：把当前数据做成一个「孤立提交」（没有父提交），再强推覆盖 data 分支。
+    效果：data 分支永远只有 1 个提交，运行多少次都不会累积历史、不会撑大仓库。
+    """
+    tmp_branch = "__snapshot"
+
+    old_tree = None
+    r = run_git_command(["rev-parse", f"{REPO_BRANCH}^{{tree}}"], cwd=REPO_PATH)
+    if r is not None and r.returncode == 0:
+        old_tree = r.stdout.strip()
+
+    safe_print("[上传] 单提交模式：生成数据快照")
+    r = run_git_command(["checkout", "--orphan", tmp_branch], cwd=REPO_PATH)
+    if r is None or r.returncode != 0:
+        safe_print("[上传] 创建孤立分支失败")
+        if r is not None and r.stderr:
+            safe_print(f"  {r.stderr.strip()}")
+        return False
+
+    stage_scraped_data()
+
+    r = run_git_command(["write-tree"], cwd=REPO_PATH)
+    new_tree = r.stdout.strip() if r is not None and r.returncode == 0 else ""
+    if old_tree and new_tree and old_tree == new_tree:
+        run_git_command(["checkout", "-f", REPO_BRANCH], cwd=REPO_PATH)
+        safe_print("[上传] 数据没有变化，跳过")
+        return True
+
+    msg = f"数据快照 {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"
+    r = run_git_command(["commit", "-q", "-m", msg], cwd=REPO_PATH)
+    if r is None or r.returncode != 0:
+        safe_print("[上传] 提交失败")
+        if r is not None and r.stderr:
+            safe_print(f"  {r.stderr.strip()}")
+        return False
+
+    # 用这个孤立提交顶替 data 分支
+    run_git_command(["branch", "-M", REPO_BRANCH], cwd=REPO_PATH)
+    safe_print(f"[上传] 已生成快照: {msg}")
+
+    result = run_git_command(["push", "-f", "origin", REPO_BRANCH], cwd=REPO_PATH, timeout=1800)
+    if result is not None and result.returncode == 0:
+        safe_print("[上传] ✓ 已强推（data 分支保持 1 个提交）")
+        commits = run_git_command(["rev-list", "--count", REPO_BRANCH], cwd=REPO_PATH)
+        if commits is not None and commits.returncode == 0:
+            safe_print(f"[上传] data 分支提交数: {commits.stdout.strip()}")
+        return True
+
+    safe_print("[上传] ✗ 推送失败（本地快照已生成，可稍后重试）")
+    if result is not None and result.stderr:
+        safe_print(f"  {result.stderr.strip()}")
+    return False
+
+
 def upload_to_github(post_dirs=None):
     """
     直接提交根目录的 scraped_data。
@@ -356,7 +412,10 @@ def upload_to_github(post_dirs=None):
 
     safe_print("\n===== 上传到 GitHub =====")
     safe_print(f"[上传] 仓库根: {REPO_PATH}")
-    safe_print(f"[上传] 直接提交: {SCRAPED_DIR}（无副本）")
+    safe_print(f"[上传] 提交目标: {SCRAPED_DIR} → 分支 {REPO_BRANCH}")
+
+    if SINGLE_COMMIT_HISTORY:
+        return _upload_single_commit()
 
     # 1) 暂存（自动排除 WAL 和超大文件）
     stage_scraped_data()
