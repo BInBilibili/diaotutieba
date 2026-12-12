@@ -1,0 +1,5 @@
+2026-12-12 12:46:13,619 - INFO - scrape_module.scrape_module.py - StepMark - < tid:11278157241 > - 开始爬取帖子
+2026-12-12 12:46:21,682 - ERROR - post_service.post_service.py - FetchComments - < floor:5, ppid:154238780490, pn:3 > - 请求失败
+2026-12-12 12:46:29,933 - ERROR - post_service.post_service.py - FetchComments - < floor:7, ppid:154238834510, pn:8 > - 请求失败
+2026-12-12 12:46:44,366 - INFO - scrape_module.scrape_module.py - StepMark - < tid:11278157241 > - 正在集中完善用户数据
+2026-12-12 12:47:06,583 - INFO - scrape_module.scrape_module.py - StepMark - < tid:11278157241 > - 帖子爬取完成

@@ -1,0 +1,4 @@
+2026-12-12 12:49:58,270 - INFO - scrape_module.scrape_module.py - StepMark - < tid:11285027976 > - 开始爬取帖子
+2026-12-12 12:51:07,378 - ERROR - content_service.content_service.py - Content-ImageFrag - < floor:3, pid:154243386718, pn:1 >
+2026-12-12 12:51:07,987 - INFO - scrape_module.scrape_module.py - StepMark - < tid:11285027976 > - 正在集中完善用户数据
+2026-12-12 12:51:09,379 - INFO - scrape_module.scrape_module.py - StepMark - < tid:11285027976 > - 帖子爬取完成
