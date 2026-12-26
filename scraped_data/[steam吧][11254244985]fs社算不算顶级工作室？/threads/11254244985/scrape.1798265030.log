@@ -1,0 +1,7 @@
+2026-12-26 06:03:52,036 - INFO - scrape_module.scrape_module.py - StepMark - < tid:11254244985 > - 开始爬取帖子
+2026-12-26 06:04:00,056 - ERROR - post_service.post_service.py - SavePost - < floor:90, pid:154212638888, pn:3 > - UNIQUE constraint failed: post.id
+2026-12-26 06:04:00,056 - ERROR - post_service.post_service.py - SavePost - < floor:91, pid:154212739605, pn:3 > - UNIQUE constraint failed: post.id
+2026-12-26 06:04:00,057 - ERROR - post_service.post_service.py - SavePost - < floor:92, pid:154212773543, pn:3 > - UNIQUE constraint failed: post.id
+2026-12-26 06:04:00,057 - ERROR - post_service.post_service.py - SavePost - < floor:93, pid:154212811955, pn:3 > - UNIQUE constraint failed: post.id
+2026-12-26 06:04:15,553 - INFO - scrape_module.scrape_module.py - StepMark - < tid:11254244985 > - 正在集中完善用户数据
+2026-12-26 06:04:29,182 - INFO - scrape_module.scrape_module.py - StepMark - < tid:11254244985 > - 帖子爬取完成
