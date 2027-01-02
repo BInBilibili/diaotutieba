@@ -1,0 +1,5 @@
+2027-01-02 06:22:17,993 - INFO - scrape_module.scrape_module.py - StepMark - < tid:11332822562 > - 开始爬取帖子
+2027-01-02 06:22:29,123 - ERROR - post_service.post_service.py - FetchComments - < floor:41, ppid:154298275589, pn:3 > - 请求失败
+2027-01-02 06:22:43,663 - INFO - scrape_module.scrape_module.py - StepMark - < tid:11332822562 > - 正在集中完善用户数据
+2027-01-02 06:23:09,378 - ERROR - user_service.user_service.py - FetchUserInfo - < id:7106739342, portrait:tb.1.81f74854.L4MUnDLSfYZSO8xENLGBNg >
+2027-01-02 06:23:11,693 - INFO - scrape_module.scrape_module.py - StepMark - < tid:11332822562 > - 帖子爬取完成

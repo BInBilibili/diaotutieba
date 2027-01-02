@@ -1,0 +1,3 @@
+2027-01-02 06:24:13,515 - INFO - scrape_module.scrape_module.py - StepMark - < tid:11364128542 > - 开始爬取帖子
+2027-01-02 06:24:19,700 - INFO - scrape_module.scrape_module.py - StepMark - < tid:11364128542 > - 正在集中完善用户数据
+2027-01-02 06:24:22,480 - INFO - scrape_module.scrape_module.py - StepMark - < tid:11364128542 > - 帖子爬取完成
